@@ -1,7 +1,7 @@
 import { useGSAP } from "@gsap/react"
 import gsap from "gsap"
-import { cocktailLists } from "../../constants"
-import { mockTailLists } from "../../constants"
+import { foodMenuLists } from "../../constants"
+import { beverageLists } from "../../constants"
 
 
 const Cocktails = () => {
@@ -34,15 +34,14 @@ const Cocktails = () => {
         <div className="list">
 
             <div className="popular">
-                <h2>Most popular cocktails:</h2>
+                <h2>Popular Dishes:</h2>
 
 
-
-                <ul>{cocktailLists.map(({name, country, detail, price}) => (
+                <ul>{foodMenuLists.map(({name, category, detail, price}) => (
                     <li key={name}>
                         <div className="md:me-28">
                             <h3>{name}</h3>
-                            <p>{country} | {detail}</p>
+                            <p>{category} | {detail}</p>
                         </div>
                         <span>- {price}</span>
                     </li>
@@ -51,12 +50,12 @@ const Cocktails = () => {
 
 
             <div className="loved">
-                <h2>Most loved mocktails:</h2>
-                <ul>{mockTailLists.map(({name, country, detail, price}) => (
+                <h2>Beverages:</h2>
+                <ul>{beverageLists.map(({name, category, detail, price}) => (
                     <li key={name}>
                         <div className="md:me-28">
                             <h3>{name}</h3>
-                            <p>{country} | {detail}</p>
+                            <p>{category} | {detail}</p>
                         </div>
                         <span>- {price}</span>
                     </li>

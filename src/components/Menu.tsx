@@ -1,12 +1,12 @@
 'use client';
 
-import { allCocktails } from '../../constants/index.js';
+import { allMenuItems } from '../../constants/index.js';
 import { useRef, useState } from 'react';
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 
-// Define the cocktail type (adjust if your structure differs)
-type Cocktail = {
+// Define the menu item type
+type MenuItem = {
   id: string | number;
   name: string;
   image: string;
@@ -53,22 +53,22 @@ const Menu = () => {
     );
   }, [currentIndex]);
 
-  const totalCocktails = allCocktails.length;
+  const totalItems = allMenuItems.length;
 
   const goToSlide = (index: number): void => {
-    const newIndex = (index + totalCocktails) % totalCocktails;
+    const newIndex = (index + totalItems) % totalItems;
     setCurrentIndex(newIndex);
   };
 
-  const getCocktailAt = (indexOffset: number): Cocktail => {
-    return allCocktails[
-      (currentIndex + indexOffset + totalCocktails) % totalCocktails
+  const getItemAt = (indexOffset: number): MenuItem => {
+    return allMenuItems[
+      (currentIndex + indexOffset + totalItems) % totalItems
     ];
   };
 
-  const currentCocktail = getCocktailAt(0);
-  const prevCocktail = getCocktailAt(-1);
-  const nextCocktail = getCocktailAt(1);
+  const currentItem = getItemAt(0);
+  const prevItem = getItemAt(-1);
+  const nextItem = getItemAt(1);
 
   return (
     <section id="menu" aria-labelledby="menu-heading">
@@ -76,16 +76,16 @@ const Menu = () => {
       <img src="/images/slider-right-leaf.png" alt="right-leaf" id="m-right-leaf" />
 
       <h2 id="menu-heading" className="sr-only">
-        Cocktail Menu
+        Our Menu
       </h2>
 
-      <nav className="cocktail-tabs" aria-label="Cocktail Navigation">
-        {allCocktails.map((cocktail: Cocktail, index: number) => {
+      <nav className="cocktail-tabs" aria-label="Menu Navigation">
+        {allMenuItems.map((item: MenuItem, index: number) => {
           const isActive = index === currentIndex;
 
           return (
             <button
-              key={cocktail.id}
+              key={item.id}
               className={`${
                 isActive
                   ? 'text-white border-white'
@@ -93,7 +93,7 @@ const Menu = () => {
               }`}
               onClick={() => goToSlide(index)}
             >
-              {cocktail.name}
+              {item.name}
             </button>
           );
         })}
@@ -105,7 +105,7 @@ const Menu = () => {
             className="text-left"
             onClick={() => goToSlide(currentIndex - 1)}
           >
-            <span>{prevCocktail.name}</span>
+            <span>{prevItem.name}</span>
             <img
               src="/images/right-arrow.png"
               alt="right-arrow"
@@ -117,7 +117,7 @@ const Menu = () => {
             className="text-left"
             onClick={() => goToSlide(currentIndex + 1)}
           >
-            <span>{nextCocktail.name}</span>
+            <span>{nextItem.name}</span>
             <img
               src="/images/left-arrow.png"
               alt="left-arrow"
@@ -127,18 +127,18 @@ const Menu = () => {
         </div>
 
         <div className="cocktail">
-          <img src={currentCocktail.image} className="object-contain" />
+          <img src={currentItem.image} className="object-contain" />
         </div>
 
         <div className="recipe">
           <div ref={contentRef} className="info">
-            <p>Recipe for:</p>
-            <p id="title">{currentCocktail.name}</p>
+            <p>Dish:</p>
+            <p id="title">{currentItem.name}</p>
           </div>
 
           <div className="details">
-            <h2>{currentCocktail.title}</h2>
-            <p>{currentCocktail.description}</p>
+            <h2>{currentItem.title}</h2>
+            <p>{currentItem.description}</p>
           </div>
         </div>
       </div>

@@ -1,8 +1,7 @@
-import { openingHours, socials  } from "../../constants"
+import { openingHours, socials, storeInfo  } from "../../constants"
 import { useGSAP } from "@gsap/react"
 import { SplitText } from "gsap/all"; 
 import gsap from "gsap";
-
 
 
 const Contact = () => {
@@ -42,14 +41,14 @@ const Contact = () => {
         <h2>Where to Find Us</h2>
 
         <div>
-            <h3>Visit Our Bar</h3>
-            <p>456, Raq Blvd. #404, Los Angeles, CA 90210</p>
+            <h3>Visit Our Cafe</h3>
+            <p>{storeInfo.address}</p>
         </div>
 
         <div>
             <h3>Contact Us</h3>
-            <p>(555) 987-6543</p>
-            <p>hello@jsmcocktail.com</p>
+            <p>{storeInfo.contact.phone}</p>
+            <p>{storeInfo.contact.email}</p>
         </div>
 
         <div>
@@ -62,7 +61,7 @@ const Contact = () => {
         </div>
 
         <div>
-            <h3>Socials</h3>
+            <h3>Follow Us</h3>
 
             <div className="flex-center gap-5">
                  {socials.map((social) => (

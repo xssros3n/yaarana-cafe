@@ -75,7 +75,7 @@ const Hero = () => {
   return (
     <>
       <section id="hero" className="noisy">
-        <h1 className="title">MOJITO</h1>
+        <h1 className="title">YAARANA</h1>
         <img
           src="/images/hero-left-leaf.png"
           alt="left-leaf"
@@ -90,26 +90,26 @@ const Hero = () => {
         <div className="body">
           <div className="content">
             <div className="space-y-5 hidden md:block">
-              <p>Cool. Crisp. Classic.</p>
+              <p>Authentic. Homely. Delicious.</p>
               <p className="subtitle">
-                Sip the Spirit <br /> of Summer
+                Taste the Flavors <br /> of Tradition
               </p>
             </div>
 
             <div className="view-cocktails">
               <p className="subtitle">
-                Every cocktail on our menu is a blend of premium ingredients,
-                creative flair, and timeless recipes - designed to delight your
-                senses.
+                Serving authentic North Indian cuisine with recipes passed down
+                through generations. Every dish is crafted with love using
+                fresh, handpicked ingredients.
               </p>
-              <a href="#cocktails">View Cocktails</a>
+              <a href="#menu">Explore Our Menu</a>
             </div>
           </div>
         </div>
       </section>
 
       <div className="video absolute inset-0">
-        <video 
+        <video
         ref={videoRef}
         src="/videos/output.mp4" muted playsInline preload="auto" />
       </div>
